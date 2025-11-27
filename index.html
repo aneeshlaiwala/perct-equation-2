@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 6 Mathematics - Percentages & Simple Equations | insights3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22><path fill=%22%23ffffff%22 fill-opacity=%220.1%22 d=%22M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z%22></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .brand-name {
+            font-size: 1.8em;
+            font-weight: 800;
+            margin-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .brand-tagline {
+            font-size: 0.95em;
+            opacity: 0.9;
+            margin-top: 6px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            color: white;
+            margin-top: 20px;
+            border: none;
+            font-size: 2.2em;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header p {
+            color: white;
+            opacity: 0.9;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 2;
+            margin-top: 10px;
+        }
+        
+        /* Cube Animation */
+        .logo-container {
+            display: inline-block;
+            margin-bottom: 20px;
+            perspective: 1000px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cube {
+            --cube-size: 80px;
+            width: var(--cube-size);
+            height: var(--cube-size);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 4s infinite linear;
+        }
+        
+        @keyframes rotateCube {
+            0% { transform: rotateX(0) rotateY(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+        
+        .cube-face {
+            position: absolute;
+            width: var(--cube-size);
+            height: var(--cube-size);
+            border: 2px solid rgba(255,255,255,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: calc(var(--cube-size) * 0.3);
+            font-weight: 800;
+            color: #fff;
+        }
+        
+        .front { background: linear-gradient(135deg, rgba(102,126,234,0.85), rgba(118,75,162,0.85)); transform: translateZ(calc(var(--cube-size)/2)); }
+        .back { background: linear-gradient(135deg, rgba(0,221,136,0.85), rgba(102,126,234,0.85)); transform: rotateY(180deg) translateZ(calc(var(--cube-size)/2)); }
+        .left { background: linear-gradient(135deg, rgba(255,170,0,0.85), rgba(255,68,68,0.85)); transform: rotateY(-90deg) translateZ(calc(var(--cube-size)/2)); }
+        .right { background: linear-gradient(135deg, rgba(118,75,162,0.85), rgba(255,170,0,0.85)); transform: rotateY(90deg) translateZ(calc(var(--cube-size)/2)); }
+        .top { background: linear-gradient(135deg, rgba(0,221,136,0.85), rgba(255,68,68,0.85)); transform: rotateX(90deg) translateZ(calc(var(--cube-size)/2)); }
+        .bottom { background: linear-gradient(135deg, rgba(102,126,234,0.85), rgba(0,221,136,0.85)); transform: rotateX(-90deg) translateZ(calc(var(--cube-size)/2)); }
+        
+        /* Footer */
+        .footer {
+            background: #1e3c72;
+            color: #fff;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .footer h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        a.footer-link {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #495057;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -3px;
+        }
+        
+        .tab-btn:hover {
+            background: #e9ecef;
+            color: #1e3c72;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: #1e3c72;
+            border-bottom-color: #1e3c72;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            color: #1e3c72;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .cheat-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .cheat-section h3 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .formula-box {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .formula-box strong {
+            color: #1e3c72;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            background: #f0f4f8;
+            padding: 8px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px 0;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .example-box {
+            background: #e8f4fd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+        
+        .question-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .options {
+            margin-top: 15px;
+            padding-left: 50px;
+        }
+        
+        .option {
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+        }
+        
+        .toggle-answer {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .toggle-answer:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.4);
+        }
+        
+        .answer-section {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0fff4 0%, #e6ffed 100%);
+            border-radius: 10px;
+            border-left: 4px solid #38ef7d;
+        }
+        
+        .answer-section.show {
+            display: block;
+        }
+        
+        .answer-label {
+            font-weight: bold;
+            color: #11998e;
+            margin-bottom: 10px;
+        }
+        
+        .explanation {
+            color: #495057;
+            line-height: 1.8;
+        }
+        
+        .explanation-step {
+            background: white;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .worksheet-header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .worksheet-header h2 {
+            margin-bottom: 5px;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+        .tricky { background: #e2d5f1; color: #5a2d82; }
+        
+        .tip-box {
+            background: #fff8e1;
+            border: 1px solid #ffca28;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .tip-box::before {
+            content: "💡 Tip: ";
+            font-weight: bold;
+            color: #f57c00;
+        }
+        
+        .warning-box {
+            background: #fce4ec;
+            border: 1px solid #f48fb1;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .warning-box::before {
+            content: "⚠️ Common Mistake: ";
+            font-weight: bold;
+            color: #c2185b;
+        }
+        
+        .print-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 10px;
+        }
+        
+        .print-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        @media print {
+            .tabs, .toggle-answer, .print-btn { display: none; }
+            .answer-section { display: block !important; }
+            .container { box-shadow: none; }
+            .header, .footer { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        }
+        
+        @media (max-width: 768px) {
+            .tab-btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+            .header h1 { font-size: 1.5em; }
+            .tab-content { padding: 20px; }
+            .header { padding: 40px 20px; }
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo-container" id="header-cube"></div>
+            <div class="brand-name">insights3D</div>
+            <div class="brand-tagline">Data-Driven. Digital. Decoded by AI</div>
+            <h1>📚 Class 6 Mathematics Study Guide</h1>
+            <p>Percentages & Simple Equations - Challenging Practice Worksheets</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'cheatsheet')">📋 Cheatsheet</button>
+            <button class="tab-btn" onclick="openTab(event, 'worksheet1')">📝 Worksheet 1</button>
+            <button class="tab-btn" onclick="openTab(event, 'worksheet2')">📝 Worksheet 2</button>
+            <button class="tab-btn" onclick="openTab(event, 'worksheet3')">📝 Worksheet 3</button>
+            <button class="tab-btn" onclick="openTab(event, 'worksheet4')">📝 Worksheet 4</button>
+        </div>
+        
+        <!-- CHEATSHEET TAB -->
+        <div id="cheatsheet" class="tab-content active">
+            <h2 class="section-title">📋 Quick Reference Cheatsheet</h2>
+            
+            <div class="cheat-section">
+                <h3>🔢 PERCENTAGES - Key Concepts</h3>
+                
+                <div class="formula-box">
+                    <strong>What is Percentage?</strong><br>
+                    "Per cent" means "per hundred" or "out of 100"<br>
+                    <span class="formula">x% = x/100 = x hundredths</span>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>1. Converting Percentage to Fraction</strong><br>
+                    Divide the percentage by 100 and simplify<br>
+                    <span class="formula">x% = x/100</span>
+                    <div class="example-box">
+                        Example: 45% = 45/100 = 9/20
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>2. Converting Percentage to Decimal</strong><br>
+                    Divide by 100 (move decimal 2 places left)<br>
+                    <span class="formula">x% = x ÷ 100</span>
+                    <div class="example-box">
+                        Example: 72% = 72/100 = 0.72
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>3. Converting Percentage to Ratio</strong><br>
+                    Convert to fraction first, then express as ratio<br>
+                    <span class="formula">x% = x/100 = simplified fraction = a : b</span>
+                    <div class="example-box">
+                        Example: 32% = 32/100 = 8/25 = 8 : 25
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>4. Converting Fraction/Decimal to Percentage</strong><br>
+                    Multiply by 100<br>
+                    <span class="formula">Fraction × 100 = Percentage</span>
+                    <div class="example-box">
+                        Example: 3/5 = (3/5 × 100)% = 60%<br>
+                        Example: 0.06 = (0.06 × 100)% = 6%
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>5. Finding Percentage of a Quantity</strong><br>
+                    Convert percentage to fraction and multiply<br>
+                    <span class="formula">x% of Y = (x/100) × Y</span>
+                    <div class="example-box">
+                        Example: 25% of ₹130 = (25/100) × 130 = ₹32.50
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>6. One Quantity as Percentage of Another</strong><br>
+                    <span class="formula">Required % = (1st quantity / 2nd quantity) × 100</span>
+                    <div class="example-box">
+                        Example: What % is 12 of 80? = (12/80) × 100 = 15%
+                    </div>
+                    <div class="tip-box">Both quantities must be in the same units!</div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>7. Finding Original Number</strong><br>
+                    If x% of a number = Given value<br>
+                    <span class="formula">Number = (Given value × 100) / x</span>
+                    <div class="example-box">
+                        Example: If 16% of a number is 76, Number = (76 × 100)/16 = 475
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>8. Percentage Increase/Decrease</strong><br>
+                    <span class="formula">Increase % = (Increase / Original) × 100</span><br>
+                    <span class="formula">Decrease % = (Decrease / Original) × 100</span>
+                    <div class="example-box">
+                        Price rises from ₹60 to ₹62.40<br>
+                        Increase = ₹2.40, Increase % = (2.40/60) × 100 = 4%
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    When comparing quantities, always convert to the SAME units first!<br>
+                    40 paise of ₹2 → Convert: ₹2 = 200 paise, then (40/200) × 100 = 20%
+                </div>
+            </div>
+            
+            <div class="cheat-section">
+                <h3>⚖️ SIMPLE EQUATIONS - Key Concepts</h3>
+                
+                <div class="formula-box">
+                    <strong>What is an Equation?</strong><br>
+                    A statement of equality in one variable<br>
+                    <div class="example-box">
+                        Examples: x - 3 = 5, 3y + 2 = 8, 2z - 3 = 7
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>Linear Equation</strong><br>
+                    An equation where the highest power of the variable is 1<br>
+                    <span class="formula">General form: ax + b = cx + d</span>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>LHS and RHS</strong><br>
+                    The equals sign (=) divides the equation into:<br>
+                    • <strong>L.H.S.</strong> = Left Hand Side<br>
+                    • <strong>R.H.S.</strong> = Right Hand Side
+                </div>
+                
+                <div class="formula-box">
+                    <strong>Solution/Root of an Equation</strong><br>
+                    The value of the variable that makes L.H.S. = R.H.S.
+                </div>
+                
+                <div class="formula-box">
+                    <strong>Rules for Solving Equations</strong><br><br>
+                    <strong>Rule 1:</strong> Add the same number to both sides<br>
+                    <strong>Rule 2:</strong> Subtract the same number from both sides<br>
+                    <strong>Rule 3:</strong> Multiply both sides by the same non-zero number<br>
+                    <strong>Rule 4:</strong> Divide both sides by the same non-zero number
+                </div>
+                
+                <div class="formula-box">
+                    <strong>Rule of Transposition ⭐</strong><br>
+                    A term can be shifted from one side to the other with change in sign<br>
+                    <span class="formula">+ becomes − and − becomes +</span>
+                    <span class="formula">× becomes ÷ and ÷ becomes ×</span>
+                    <div class="example-box">
+                        2x + 3 = 5 → 2x = 5 - 3 → 2x = 2 → x = 1<br>
+                        3x - 4 = 8 → 3x = 8 + 4 → 3x = 12 → x = 4
+                    </div>
+                </div>
+                
+                <div class="formula-box">
+                    <strong>Method to Solve Linear Equations</strong><br><br>
+                    <strong>Step 1:</strong> Use transposition to bring all terms with variable to L.H.S. and constants to R.H.S.<br>
+                    <strong>Step 2:</strong> Simplify both sides<br>
+                    <strong>Step 3:</strong> Divide both sides by the coefficient of the variable
+                </div>
+                
+                <div class="formula-box">
+                    <strong>Verification</strong><br>
+                    Always substitute your answer back into the original equation!<br>
+                    If L.H.S. = R.H.S., your solution is correct ✓
+                </div>
+                
+                <div class="tip-box">
+                    When dealing with brackets, expand them first using the distributive property:<br>
+                    a(b + c) = ab + ac and a(b - c) = ab - ac
+                </div>
+                
+                <div class="warning-box">
+                    Don't forget to change the sign when transposing!<br>
+                    3x + 5 = 11 → 3x = 11 - 5 (NOT 11 + 5)
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="print-btn" onclick="window.print()">🖨️ Print Cheatsheet</button>
+            </div>
+        </div>
+        
+        <!-- WORKSHEET 1: Percentages (Basic to Medium) -->
+        <div id="worksheet1" class="tab-content">
+            <div class="worksheet-header">
+                <h2>📝 Worksheet 1: Percentages</h2>
+                <p>Basic to Medium Level • 15 Questions</p>
+            </div>
+            
+            <!-- Q1 -->
+            <div class="question-card">
+                <span class="question-number">1</span>
+                <span class="difficulty-badge easy">Easy</span>
+                <p class="question-text">Express 36% as a fraction in its lowest terms.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 9/25</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Write 36% as a fraction: 36/100</div>
+                        <div class="explanation-step">Step 2: Find HCF of 36 and 100 = 4</div>
+                        <div class="explanation-step">Step 3: Simplify: 36÷4 / 100÷4 = 9/25</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q2 -->
+            <div class="question-card">
+                <span class="question-number">2</span>
+                <span class="difficulty-badge easy">Easy</span>
+                <p class="question-text">Convert 0.36% to a decimal.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 0.0036</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 0.36% = 0.36/100</div>
+                        <div class="explanation-step">Step 2: Divide by 100 (move decimal 2 places left)</div>
+                        <div class="explanation-step">Step 3: 0.36 ÷ 100 = 0.0036</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q3 -->
+            <div class="question-card">
+                <span class="question-number">3</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Express 6⅔% as a fraction in its simplest form.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 1/15</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Convert mixed fraction: 6⅔% = 20/3 %</div>
+                        <div class="explanation-step">Step 2: Write as fraction: (20/3) × (1/100) = 20/300</div>
+                        <div class="explanation-step">Step 3: Simplify: 20/300 = 1/15</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q4 -->
+            <div class="question-card">
+                <span class="question-number">4</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">If 30% of a number is 24, what is the number?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 80</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Let the number be x</div>
+                        <div class="explanation-step">Step 2: 30% of x = 24</div>
+                        <div class="explanation-step">Step 3: (30/100) × x = 24</div>
+                        <div class="explanation-step">Step 4: x = 24 × (100/30) = 2400/30 = 80</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q5 -->
+            <div class="question-card">
+                <span class="question-number">5</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">The price of a toy increases by 10% from ₹200. What is the new price?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: ₹220</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Original price = ₹200</div>
+                        <div class="explanation-step">Step 2: Increase = 10% of 200 = (10/100) × 200 = ₹20</div>
+                        <div class="explanation-step">Step 3: New price = 200 + 20 = ₹220</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q6 -->
+            <div class="question-card">
+                <span class="question-number">6</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Express 40 paise as a percentage of ₹2.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 20%</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Convert to same units: ₹2 = 200 paise</div>
+                        <div class="explanation-step">Step 2: Required % = (40/200) × 100</div>
+                        <div class="explanation-step">Step 3: = 4000/200 = 20%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q7 -->
+            <div class="question-card">
+                <span class="question-number">7</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">A student scores 72% in a 250-mark test. How many marks did the student get? After rechecking, 10 marks were added. What is the new percentage?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 180 marks; New percentage = 76%</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Marks obtained = 72% of 250 = (72/100) × 250 = 180 marks</div>
+                        <div class="explanation-step">Step 2: After adding 10 marks: 180 + 10 = 190 marks</div>
+                        <div class="explanation-step">Step 3: New percentage = (190/250) × 100 = 76%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q8 -->
+            <div class="question-card">
+                <span class="question-number">8</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">In a class of 50 students, 60% are girls. How many boys are there?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 20 boys</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Percentage of girls = 60%</div>
+                        <div class="explanation-step">Step 2: Number of girls = 60% of 50 = (60/100) × 50 = 30</div>
+                        <div class="explanation-step">Step 3: Number of boys = 50 - 30 = 20</div>
+                        <div class="explanation-step">Alternative: Boys = 40% of 50 = 20</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q9 -->
+            <div class="question-card">
+                <span class="question-number">9</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">A box has 400 beads. 35% are red, 20% are blue, and the rest are green. Find the number of red, blue, and green beads.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: Red = 140, Blue = 80, Green = 180</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Red beads = 35% of 400 = (35/100) × 400 = 140</div>
+                        <div class="explanation-step">Step 2: Blue beads = 20% of 400 = (20/100) × 400 = 80</div>
+                        <div class="explanation-step">Step 3: Green percentage = 100% - 35% - 20% = 45%</div>
+                        <div class="explanation-step">Step 4: Green beads = 45% of 400 = 180</div>
+                        <div class="explanation-step">Verification: 140 + 80 + 180 = 400 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q10 -->
+            <div class="question-card">
+                <span class="question-number">10</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Express 42 seconds as a percentage of 6 minutes.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 11⅔% (or 35/3 %)</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Convert to same units: 6 minutes = 6 × 60 = 360 seconds</div>
+                        <div class="explanation-step">Step 2: Required % = (42/360) × 100</div>
+                        <div class="explanation-step">Step 3: = 4200/360 = 35/3 = 11⅔%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q11 -->
+            <div class="question-card">
+                <span class="question-number">11</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">If a man spends 70% of his income, what percentage does he save?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 30%</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Total income = 100%</div>
+                        <div class="explanation-step">Step 2: Expenditure = 70%</div>
+                        <div class="explanation-step">Step 3: Savings = 100% - 70% = 30%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q12 -->
+            <div class="question-card">
+                <span class="question-number">12</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">Which of the following equals 40% of 150?<br>
+                A) 50 &nbsp;&nbsp; B) 60 &nbsp;&nbsp; C) 65 &nbsp;&nbsp; D) 75</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: B) 60</div>
+                    <div class="explanation">
+                        <div class="explanation-step">40% of 150 = (40/100) × 150</div>
+                        <div class="explanation-step">= 0.4 × 150 = 60</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q13 -->
+            <div class="question-card">
+                <span class="question-number">13</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">An alloy of Copper and Zinc contains 45% copper and the rest is zinc. Find the weight of zinc in 20 kg of the alloy.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 11 kg</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Copper = 45%</div>
+                        <div class="explanation-step">Step 2: Zinc = 100% - 45% = 55%</div>
+                        <div class="explanation-step">Step 3: Weight of zinc = 55% of 20 kg</div>
+                        <div class="explanation-step">Step 4: = (55/100) × 20 = 11 kg</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q14 -->
+            <div class="question-card">
+                <span class="question-number">14</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">A boy got 60 out of 80 in Hindi, 75 out of 100 in English and 65 out of 70 in Arithmetic. In which subject his percentage of marks the best? Also, find his overall percentage.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: Arithmetic (92.86%); Overall = 80%</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Hindi: (60/80) × 100 = 75%</div>
+                        <div class="explanation-step">English: (75/100) × 100 = 75%</div>
+                        <div class="explanation-step">Arithmetic: (65/70) × 100 = 92.86% (approximately)</div>
+                        <div class="explanation-step">Best subject: Arithmetic</div>
+                        <div class="explanation-step">Overall: Total marks = 60 + 75 + 65 = 200</div>
+                        <div class="explanation-step">Maximum marks = 80 + 100 + 70 = 250</div>
+                        <div class="explanation-step">Overall % = (200/250) × 100 = 80%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q15 -->
+            <div class="question-card">
+                <span class="question-number">15</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">12 out of 30 written as a percentage is:<br>
+                A) 36% &nbsp;&nbsp; B) 40% &nbsp;&nbsp; C) 45% &nbsp;&nbsp; D) 30%</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: B) 40%</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Required % = (12/30) × 100</div>
+                        <div class="explanation-step">Step 2: = (2/5) × 100</div>
+                        <div class="explanation-step">Step 3: = 40%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="print-btn" onclick="window.print()">🖨️ Print Worksheet</button>
+            </div>
+        </div>
+        
+        <!-- WORKSHEET 2: Percentages (Advanced) -->
+        <div id="worksheet2" class="tab-content">
+            <div class="worksheet-header" style="background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);">
+                <h2>📝 Worksheet 2: Percentages (Advanced)</h2>
+                <p>Medium to Hard Level • 15 Questions</p>
+            </div>
+            
+            <!-- Q1 -->
+            <div class="question-card">
+                <span class="question-number">1</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">The price of milk rises from ₹60 per litre to ₹62.40 per litre. Find the percentage increase in the price of milk.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 4%</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Original price = ₹60</div>
+                        <div class="explanation-step">Step 2: Increase = ₹62.40 - ₹60 = ₹2.40</div>
+                        <div class="explanation-step">Step 3: % Increase = (Increase/Original) × 100</div>
+                        <div class="explanation-step">Step 4: = (2.40/60) × 100 = 4%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q2 -->
+            <div class="question-card">
+                <span class="question-number">2</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">The price of onion has been reduced from ₹35 per kg to ₹31.50 per kg. Find the reduction percent in its price.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 10%</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Original price = ₹35</div>
+                        <div class="explanation-step">Step 2: Decrease = ₹35 - ₹31.50 = ₹3.50</div>
+                        <div class="explanation-step">Step 3: % Decrease = (3.50/35) × 100</div>
+                        <div class="explanation-step">Step 4: = 10%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q3 -->
+            <div class="question-card">
+                <span class="question-number">3</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">A student has to secure 36% marks to pass. In an examination, Nidhi gets 67 marks and fails by 23 marks. Find the maximum marks.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 250 marks</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Marks obtained by Nidhi = 67</div>
+                        <div class="explanation-step">Step 2: She fails by 23 marks, so pass marks = 67 + 23 = 90</div>
+                        <div class="explanation-step">Step 3: 36% of maximum marks = 90</div>
+                        <div class="explanation-step">Step 4: (36/100) × Maximum = 90</div>
+                        <div class="explanation-step">Step 5: Maximum = 90 × (100/36) = 250 marks</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q4 -->
+            <div class="question-card">
+                <span class="question-number">4</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">After deducting 10% of the amount of a bill, ₹3600 is left to be paid. What is the amount of the original bill?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: ₹4000</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Amount deducted = 10%</div>
+                        <div class="explanation-step">Step 2: Amount to be paid = 100% - 10% = 90%</div>
+                        <div class="explanation-step">Step 3: 90% of total bill = ₹3600</div>
+                        <div class="explanation-step">Step 4: (90/100) × Total = 3600</div>
+                        <div class="explanation-step">Step 5: Total = 3600 × (100/90) = ₹4000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q5 -->
+            <div class="question-card">
+                <span class="question-number">5</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">40% of the teachers in a school are females and the number of male teachers is 42. Find the total number of teachers in the school.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 70 teachers</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Female teachers = 40%</div>
+                        <div class="explanation-step">Step 2: Male teachers = 100% - 40% = 60%</div>
+                        <div class="explanation-step">Step 3: 60% of total = 42</div>
+                        <div class="explanation-step">Step 4: (60/100) × Total = 42</div>
+                        <div class="explanation-step">Step 5: Total = 42 × (100/60) = 70 teachers</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q6 -->
+            <div class="question-card">
+                <span class="question-number">6</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">20% of a number is 35. Find the number.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 175</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 20% of the number = 35</div>
+                        <div class="explanation-step">Step 2: (20/100) × Number = 35</div>
+                        <div class="explanation-step">Step 3: Number = 35 × (100/20)</div>
+                        <div class="explanation-step">Step 4: Number = 35 × 5 = 175</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q7 -->
+            <div class="question-card">
+                <span class="question-number">7</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">A metal contains 56% tin, 20% zinc and the rest is brass. Find the quantity of brass in 750 g of this metal.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 180 g</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Tin = 56%, Zinc = 20%</div>
+                        <div class="explanation-step">Step 2: Brass = 100% - 56% - 20% = 24%</div>
+                        <div class="explanation-step">Step 3: Quantity of brass = 24% of 750 g</div>
+                        <div class="explanation-step">Step 4: = (24/100) × 750 = 180 g</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q8 -->
+            <div class="question-card">
+                <span class="question-number">8</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">The price of an electric fan was ₹3250. Now, there is an increase of 8% in its price. What is the increased price of the fan?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: ₹3510</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Original price = ₹3250</div>
+                        <div class="explanation-step">Step 2: Increase = 8% of 3250 = (8/100) × 3250 = ₹260</div>
+                        <div class="explanation-step">Step 3: Increased price = 3250 + 260 = ₹3510</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q9 -->
+            <div class="question-card">
+                <span class="question-number">9</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">What percent is 27 paise of ₹1.80?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 15%</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Convert to same units: ₹1.80 = 180 paise</div>
+                        <div class="explanation-step">Step 2: Required % = (27/180) × 100</div>
+                        <div class="explanation-step">Step 3: = 2700/180 = 15%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q10 -->
+            <div class="question-card">
+                <span class="question-number">10</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">In a class test, the marks were awarded out of 80. Kamal obtained 65% marks. How many marks did he get?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 52 marks</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Maximum marks = 80</div>
+                        <div class="explanation-step">Step 2: Marks obtained = 65% of 80</div>
+                        <div class="explanation-step">Step 3: = (65/100) × 80 = 52 marks</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q11 -->
+            <div class="question-card">
+                <span class="question-number">11</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">The population of a town has increased by 5% in a year. Last year its population was 20320. What is the present population of the town?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 21336</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Last year population = 20320</div>
+                        <div class="explanation-step">Step 2: Increase = 5% of 20320 = (5/100) × 20320 = 1016</div>
+                        <div class="explanation-step">Step 3: Present population = 20320 + 1016 = 21336</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q12 -->
+            <div class="question-card">
+                <span class="question-number">12</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">The value of a car depreciates (decreases) by 10% every year. If the value of the new car is ₹225000, what will be its value after one year?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: ₹202500</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Original value = ₹225000</div>
+                        <div class="explanation-step">Step 2: Depreciation = 10% of 225000 = ₹22500</div>
+                        <div class="explanation-step">Step 3: Value after 1 year = 225000 - 22500 = ₹202500</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q13 -->
+            <div class="question-card">
+                <span class="question-number">13</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">Ashish is 175 cm tall. His sister Annu is 8% shorter than him. What is Annu's height?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 161 cm</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Ashish's height = 175 cm</div>
+                        <div class="explanation-step">Step 2: Annu is 8% shorter</div>
+                        <div class="explanation-step">Step 3: Difference = 8% of 175 = (8/100) × 175 = 14 cm</div>
+                        <div class="explanation-step">Step 4: Annu's height = 175 - 14 = 161 cm</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q14 -->
+            <div class="question-card">
+                <span class="question-number">14</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">On a particular day, 96% of the students were present in a school. If the number of absentees on that day was 82, find the total strength of the school.</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: 2050 students</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Present = 96%</div>
+                        <div class="explanation-step">Step 2: Absent = 100% - 96% = 4%</div>
+                        <div class="explanation-step">Step 3: 4% of total = 82</div>
+                        <div class="explanation-step">Step 4: (4/100) × Total = 82</div>
+                        <div class="explanation-step">Step 5: Total = 82 × (100/4) = 2050 students</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q15 -->
+            <div class="question-card">
+                <span class="question-number">15</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">Mr Mehta had ₹60000. Out of this money, he gave 20% to his daughter, 35% to his son, 30% to his wife and the rest he donated to a Charitable Trust. How much did he donate?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: ₹9000</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Daughter = 20%, Son = 35%, Wife = 30%</div>
+                        <div class="explanation-step">Step 2: Total given = 20% + 35% + 30% = 85%</div>
+                        <div class="explanation-step">Step 3: Donated = 100% - 85% = 15%</div>
+                        <div class="explanation-step">Step 4: Amount donated = 15% of 60000</div>
+                        <div class="explanation-step">Step 5: = (15/100) × 60000 = ₹9000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="print-btn" onclick="window.print()">🖨️ Print Worksheet</button>
+            </div>
+        </div>
+        
+        <!-- WORKSHEET 3: Simple Equations (Basic to Medium) -->
+        <div id="worksheet3" class="tab-content">
+            <div class="worksheet-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h2>📝 Worksheet 3: Simple Equations</h2>
+                <p>Basic to Medium Level • 15 Questions</p>
+            </div>
+            
+            <!-- Q1 -->
+            <div class="question-card">
+                <span class="question-number">1</span>
+                <span class="difficulty-badge easy">Easy</span>
+                <p class="question-text">Solve: 2x - 6 = 0</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 3</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 2x - 6 = 0</div>
+                        <div class="explanation-step">Step 2: 2x = 6 (Transposing -6 to RHS)</div>
+                        <div class="explanation-step">Step 3: x = 6/2 = 3</div>
+                        <div class="explanation-step">Verification: 2(3) - 6 = 6 - 6 = 0 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q2 -->
+            <div class="question-card">
+                <span class="question-number">2</span>
+                <span class="difficulty-badge easy">Easy</span>
+                <p class="question-text">Solve: 7x - 2 = 8 - x</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 5/4 (or 1.25)</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 7x - 2 = 8 - x</div>
+                        <div class="explanation-step">Step 2: 7x + x = 8 + 2 (Transposing)</div>
+                        <div class="explanation-step">Step 3: 8x = 10</div>
+                        <div class="explanation-step">Step 4: x = 10/8 = 5/4</div>
+                        <div class="explanation-step">Verification: 7(5/4) - 2 = 35/4 - 8/4 = 27/4</div>
+                        <div class="explanation-step">8 - 5/4 = 32/4 - 5/4 = 27/4 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q3 -->
+            <div class="question-card">
+                <span class="question-number">3</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Solve: 8 - 2x = 5 - 4x</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = -3/2 (or -1.5)</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 8 - 2x = 5 - 4x</div>
+                        <div class="explanation-step">Step 2: -2x + 4x = 5 - 8 (Transposing)</div>
+                        <div class="explanation-step">Step 3: 2x = -3</div>
+                        <div class="explanation-step">Step 4: x = -3/2</div>
+                        <div class="explanation-step">Verification: 8 - 2(-3/2) = 8 + 3 = 11</div>
+                        <div class="explanation-step">5 - 4(-3/2) = 5 + 6 = 11 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q4 -->
+            <div class="question-card">
+                <span class="question-number">4</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Solve: 4 + 3x = 2 - 2x</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = -2/5</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 4 + 3x = 2 - 2x</div>
+                        <div class="explanation-step">Step 2: 3x + 2x = 2 - 4 (Transposing)</div>
+                        <div class="explanation-step">Step 3: 5x = -2</div>
+                        <div class="explanation-step">Step 4: x = -2/5</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q5 -->
+            <div class="question-card">
+                <span class="question-number">5</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Solve: 2(x - 1) + 2(3x - 1) = 0</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 1/2</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand: 2x - 2 + 6x - 2 = 0</div>
+                        <div class="explanation-step">Step 2: Combine: 8x - 4 = 0</div>
+                        <div class="explanation-step">Step 3: 8x = 4</div>
+                        <div class="explanation-step">Step 4: x = 4/8 = 1/2</div>
+                        <div class="explanation-step">Verification: 2(1/2 - 1) + 2(3/2 - 1) = 2(-1/2) + 2(1/2) = -1 + 1 = 0 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q6 -->
+            <div class="question-card">
+                <span class="question-number">6</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Solve: 4(x - 1) - (2x - 5) = 4</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 3/2 (or 1.5)</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand: 4x - 4 - 2x + 5 = 4</div>
+                        <div class="explanation-step">Step 2: Combine: 2x + 1 = 4</div>
+                        <div class="explanation-step">Step 3: 2x = 3</div>
+                        <div class="explanation-step">Step 4: x = 3/2</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q7 -->
+            <div class="question-card">
+                <span class="question-number">7</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Solve: 2x - 2/3 = 3/4 - x</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 17/36</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 2x + x = 3/4 + 2/3 (Transposing)</div>
+                        <div class="explanation-step">Step 2: 3x = 9/12 + 8/12 = 17/12</div>
+                        <div class="explanation-step">Step 3: x = 17/12 ÷ 3 = 17/36</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q8 -->
+            <div class="question-card">
+                <span class="question-number">8</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: 3x + 2(x + 2) = 10 - (2x - 5)</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 11/7</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand LHS: 3x + 2x + 4 = 5x + 4</div>
+                        <div class="explanation-step">Step 2: Expand RHS: 10 - 2x + 5 = 15 - 2x</div>
+                        <div class="explanation-step">Step 3: 5x + 4 = 15 - 2x</div>
+                        <div class="explanation-step">Step 4: 5x + 2x = 15 - 4</div>
+                        <div class="explanation-step">Step 5: 7x = 11</div>
+                        <div class="explanation-step">Step 6: x = 11/7</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q9 -->
+            <div class="question-card">
+                <span class="question-number">9</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: (2m + 5)/3 = 3m - 5</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: m = 20/7</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Multiply both sides by 3: 2m + 5 = 3(3m - 5)</div>
+                        <div class="explanation-step">Step 2: 2m + 5 = 9m - 15</div>
+                        <div class="explanation-step">Step 3: 5 + 15 = 9m - 2m</div>
+                        <div class="explanation-step">Step 4: 20 = 7m</div>
+                        <div class="explanation-step">Step 5: m = 20/7</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q10 -->
+            <div class="question-card">
+                <span class="question-number">10</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: 10(y - 4) - 2(y - 9) - 5(y + 4) = 0</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: y = 14</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand: 10y - 40 - 2y + 18 - 5y - 20 = 0</div>
+                        <div class="explanation-step">Step 2: Combine like terms: (10y - 2y - 5y) + (-40 + 18 - 20) = 0</div>
+                        <div class="explanation-step">Step 3: 3y - 42 = 0</div>
+                        <div class="explanation-step">Step 4: 3y = 42</div>
+                        <div class="explanation-step">Step 5: y = 14</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q11 -->
+            <div class="question-card">
+                <span class="question-number">11</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Solve: 3x/4 = 6</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 8</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 3x/4 = 6</div>
+                        <div class="explanation-step">Step 2: Multiply both sides by 4: 3x = 24</div>
+                        <div class="explanation-step">Step 3: x = 24/3 = 8</div>
+                        <div class="explanation-step">Verification: 3(8)/4 = 24/4 = 6 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q12 -->
+            <div class="question-card">
+                <span class="question-number">12</span>
+                <span class="difficulty-badge medium">Medium</span>
+                <p class="question-text">Solve: 2x/3 = 4</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 6</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 2x/3 = 4</div>
+                        <div class="explanation-step">Step 2: Multiply both sides by 3: 2x = 12</div>
+                        <div class="explanation-step">Step 3: x = 12/2 = 6</div>
+                        <div class="explanation-step">Verification: 2(6)/3 = 12/3 = 4 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q13 -->
+            <div class="question-card">
+                <span class="question-number">13</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: x/2 + 3 = 4 - x/2</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 1</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: x/2 + x/2 = 4 - 3 (Transposing)</div>
+                        <div class="explanation-step">Step 2: 2x/2 = 1</div>
+                        <div class="explanation-step">Step 3: x = 1</div>
+                        <div class="explanation-step">Verification: 1/2 + 3 = 3.5; 4 - 1/2 = 3.5 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q14 -->
+            <div class="question-card">
+                <span class="question-number">14</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: 2k/5 - k/3 = 1⅕ (or 6/5)</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: k = 18</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Find LCM of 5 and 3 = 15</div>
+                        <div class="explanation-step">Step 2: (6k - 5k)/15 = 6/5</div>
+                        <div class="explanation-step">Step 3: k/15 = 6/5</div>
+                        <div class="explanation-step">Step 4: k = (6/5) × 15 = 90/5 = 18</div>
+                        <div class="explanation-step">Verification: 2(18)/5 - 18/3 = 36/5 - 6 = 36/5 - 30/5 = 6/5 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q15 -->
+            <div class="question-card">
+                <span class="question-number">15</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">Solve: 2.4x - 7.8 = 3x + 1.2</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = -15</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 2.4x - 3x = 1.2 + 7.8 (Transposing)</div>
+                        <div class="explanation-step">Step 2: -0.6x = 9</div>
+                        <div class="explanation-step">Step 3: x = 9/(-0.6) = -15</div>
+                        <div class="explanation-step">Verification: 2.4(-15) - 7.8 = -36 - 7.8 = -43.8</div>
+                        <div class="explanation-step">3(-15) + 1.2 = -45 + 1.2 = -43.8 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="print-btn" onclick="window.print()">🖨️ Print Worksheet</button>
+            </div>
+        </div>
+        
+        <!-- WORKSHEET 4: Simple Equations (Advanced) -->
+        <div id="worksheet4" class="tab-content">
+            <div class="worksheet-header" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <h2>📝 Worksheet 4: Simple Equations (Advanced)</h2>
+                <p>Medium to Hard Level • 15 Questions</p>
+            </div>
+            
+            <!-- Q1 -->
+            <div class="question-card">
+                <span class="question-number">1</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: 6(3x + 2) - 5(6x - 1) = 2(x - 8) - 5(7x - 6) + 8x</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = -3/13</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand LHS: 18x + 12 - 30x + 5 = -12x + 17</div>
+                        <div class="explanation-step">Step 2: Expand RHS: 2x - 16 - 35x + 30 + 8x = -25x + 14</div>
+                        <div class="explanation-step">Step 3: -12x + 17 = -25x + 14</div>
+                        <div class="explanation-step">Step 4: -12x + 25x = 14 - 17</div>
+                        <div class="explanation-step">Step 5: 13x = -3</div>
+                        <div class="explanation-step">Step 6: x = -3/13</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q2 -->
+            <div class="question-card">
+                <span class="question-number">2</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: t - (2t + 5) - (1 - 2t) = (3 + 4t) - 2(t - 4)</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: t = -17</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: LHS: t - 2t - 5 - 1 + 2t = t - 6</div>
+                        <div class="explanation-step">Step 2: RHS: 3 + 4t - 2t + 8 = 2t + 11</div>
+                        <div class="explanation-step">Step 3: t - 6 = 2t + 11</div>
+                        <div class="explanation-step">Step 4: t - 2t = 11 + 6</div>
+                        <div class="explanation-step">Step 5: -t = 17</div>
+                        <div class="explanation-step">Step 6: t = -17</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q3 -->
+            <div class="question-card">
+                <span class="question-number">3</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">Solve: 5(x - 1) = 2(x + 3) + 1</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 4</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand: 5x - 5 = 2x + 6 + 1</div>
+                        <div class="explanation-step">Step 2: 5x - 5 = 2x + 7</div>
+                        <div class="explanation-step">Step 3: 5x - 2x = 7 + 5</div>
+                        <div class="explanation-step">Step 4: 3x = 12</div>
+                        <div class="explanation-step">Step 5: x = 4</div>
+                        <div class="explanation-step">Verification: LHS = 5(4-1) = 15; RHS = 2(4+3) + 1 = 14 + 1 = 15 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q4 -->
+            <div class="question-card">
+                <span class="question-number">4</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: 5x/3 + 2 = x + 4</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 3</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: 5x/3 - x = 4 - 2 (Transposing)</div>
+                        <div class="explanation-step">Step 2: 5x/3 - 3x/3 = 2</div>
+                        <div class="explanation-step">Step 3: 2x/3 = 2</div>
+                        <div class="explanation-step">Step 4: 2x = 6</div>
+                        <div class="explanation-step">Step 5: x = 3</div>
+                        <div class="explanation-step">Verification: 5(3)/3 + 2 = 5 + 2 = 7; 3 + 4 = 7 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q5 -->
+            <div class="question-card">
+                <span class="question-number">5</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: (3y + 5)/4 = 2</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: y = 1</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Multiply both sides by 4: 3y + 5 = 8</div>
+                        <div class="explanation-step">Step 2: 3y = 8 - 5 = 3</div>
+                        <div class="explanation-step">Step 3: y = 1</div>
+                        <div class="explanation-step">Verification: (3×1 + 5)/4 = 8/4 = 2 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q6 -->
+            <div class="question-card">
+                <span class="question-number">6</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">Solve: 3(5x - 2) - 4(x + 4) = 7(x - 1) + 1</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 4</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand LHS: 15x - 6 - 4x - 16 = 11x - 22</div>
+                        <div class="explanation-step">Step 2: Expand RHS: 7x - 7 + 1 = 7x - 6</div>
+                        <div class="explanation-step">Step 3: 11x - 22 = 7x - 6</div>
+                        <div class="explanation-step">Step 4: 11x - 7x = -6 + 22</div>
+                        <div class="explanation-step">Step 5: 4x = 16</div>
+                        <div class="explanation-step">Step 6: x = 4</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q7 -->
+            <div class="question-card">
+                <span class="question-number">7</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">Solve: 7(3x - 1) - 6(2x + 3) = 8(x - 2) + 1</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 10</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand LHS: 21x - 7 - 12x - 18 = 9x - 25</div>
+                        <div class="explanation-step">Step 2: Expand RHS: 8x - 16 + 1 = 8x - 15</div>
+                        <div class="explanation-step">Step 3: 9x - 25 = 8x - 15</div>
+                        <div class="explanation-step">Step 4: 9x - 8x = -15 + 25</div>
+                        <div class="explanation-step">Step 5: x = 10</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q8 -->
+            <div class="question-card">
+                <span class="question-number">8</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">Solve: 6(2x - 1) - 5(x - 3) = 2(x + 2)</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = -1</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Expand: 12x - 6 - 5x + 15 = 2x + 4</div>
+                        <div class="explanation-step">Step 2: Combine: 7x + 9 = 2x + 4</div>
+                        <div class="explanation-step">Step 3: 7x - 2x = 4 - 9</div>
+                        <div class="explanation-step">Step 4: 5x = -5</div>
+                        <div class="explanation-step">Step 5: x = -1</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q9 -->
+            <div class="question-card">
+                <span class="question-number">9</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">If 5x + 8 = 4, then 3x = ?<br>
+                A) -5/12 &nbsp;&nbsp; B) -15/12 &nbsp;&nbsp; C) -12/5 &nbsp;&nbsp; D) 12/5</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: C) -12/5</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Solve for x: 5x + 8 = 4</div>
+                        <div class="explanation-step">Step 2: 5x = 4 - 8 = -4</div>
+                        <div class="explanation-step">Step 3: x = -4/5</div>
+                        <div class="explanation-step">Step 4: 3x = 3 × (-4/5) = -12/5</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q10 -->
+            <div class="question-card">
+                <span class="question-number">10</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">If 4x + 3 = 15, then 2x - 3 = ?<br>
+                A) 0 &nbsp;&nbsp; B) -3 &nbsp;&nbsp; C) 3 &nbsp;&nbsp; D) -6</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: C) 3</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Solve for x: 4x + 3 = 15</div>
+                        <div class="explanation-step">Step 2: 4x = 12</div>
+                        <div class="explanation-step">Step 3: x = 3</div>
+                        <div class="explanation-step">Step 4: 2x - 3 = 2(3) - 3 = 6 - 3 = 3</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q11 -->
+            <div class="question-card">
+                <span class="question-number">11</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">If m/3 + 2 = 5, then m = ?<br>
+                A) 6 &nbsp;&nbsp; B) 9 &nbsp;&nbsp; C) 5 &nbsp;&nbsp; D) 4</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: B) 9</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: m/3 + 2 = 5</div>
+                        <div class="explanation-step">Step 2: m/3 = 5 - 2 = 3</div>
+                        <div class="explanation-step">Step 3: m = 3 × 3 = 9</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q12 -->
+            <div class="question-card">
+                <span class="question-number">12</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">If x/2 + 3 = 5 - x, then x = ?<br>
+                A) 4/3 &nbsp;&nbsp; B) 3/4 &nbsp;&nbsp; C) 5/3 &nbsp;&nbsp; D) 3/5</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: A) 4/3</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: x/2 + x = 5 - 3</div>
+                        <div class="explanation-step">Step 2: x/2 + 2x/2 = 2</div>
+                        <div class="explanation-step">Step 3: 3x/2 = 2</div>
+                        <div class="explanation-step">Step 4: x = 2 × 2/3 = 4/3</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q13 -->
+            <div class="question-card">
+                <span class="question-number">13</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">If x/2 - 5 = x/3 - 6, then x = ?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = -6</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: x/2 - x/3 = -6 + 5</div>
+                        <div class="explanation-step">Step 2: (3x - 2x)/6 = -1</div>
+                        <div class="explanation-step">Step 3: x/6 = -1</div>
+                        <div class="explanation-step">Step 4: x = -6</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q14 -->
+            <div class="question-card">
+                <span class="question-number">14</span>
+                <span class="difficulty-badge tricky">Tricky</span>
+                <p class="question-text">If x/3 - x/4 = 5, then x = ?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 60</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Find LCM of 3 and 4 = 12</div>
+                        <div class="explanation-step">Step 2: (4x - 3x)/12 = 5</div>
+                        <div class="explanation-step">Step 3: x/12 = 5</div>
+                        <div class="explanation-step">Step 4: x = 60</div>
+                        <div class="explanation-step">Verification: 60/3 - 60/4 = 20 - 15 = 5 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Q15 -->
+            <div class="question-card">
+                <span class="question-number">15</span>
+                <span class="difficulty-badge hard">Hard</span>
+                <p class="question-text">If 2x/2 - 8 = 2 - x, then x = ?</p>
+                <button class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-section">
+                    <div class="answer-label">✅ Answer: x = 5</div>
+                    <div class="explanation">
+                        <div class="explanation-step">Step 1: Simplify LHS: x - 8 = 2 - x</div>
+                        <div class="explanation-step">Step 2: x + x = 2 + 8</div>
+                        <div class="explanation-step">Step 3: 2x = 10</div>
+                        <div class="explanation-step">Step 4: x = 5</div>
+                        <div class="explanation-step">Verification: 5 - 8 = -3; 2 - 5 = -3 ✓</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="print-btn" onclick="window.print()">🖨️ Print Worksheet</button>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="logo-container" id="footer-cube"></div>
+            <h3>insights3D</h3>
+            <p style="font-size: 1em; margin-bottom: 20px; opacity: 0.9;">Interactive Study Guides | Data-Driven. Digital. Decoded by AI</p>
+            <p style="font-size: 1.1em; margin-bottom: 10px;">© Copyright Insights3d.com</p>
+            <p style="font-size: 1em;">Contact <a href="mailto:info@insights3d.com" class="footer-link">info@insights3d.com</a> for custom study guides</p>
+        </div>
+    </div>
+    
+    <script>
+        // Render animated 3D cubes
+        function renderCube({ target, size = 80, emojis = ['📊','💡','🔍','📈','🎯','📚'] } = {}) {
+            const root = (typeof target === 'string') ? document.querySelector(target) : target;
+            if (!root) return;
+            const cube = document.createElement('div');
+            cube.className = 'cube';
+            cube.style.setProperty('--cube-size', size + 'px');
+            const faceClasses = ['front','back','left','right','top','bottom'];
+            faceClasses.forEach((cls, i) => {
+                const face = document.createElement('div');
+                face.className = 'cube-face ' + cls;
+                face.textContent = emojis[i] || '';
+                cube.appendChild(face);
+            });
+            root.appendChild(cube);
+        }
+
+        // Initialize cubes
+        renderCube({ target: '#header-cube', size: 80, emojis: ['📊','💡','🔢','📈','✏️','📚'] });
+        renderCube({ target: '#footer-cube', size: 50, emojis: ['📊','💡','🔢','📈','✏️','📚'] });
+        
+        // Tab switching
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+        
+        // Toggle answer visibility
+        function toggleAnswer(btn) {
+            const answerSection = btn.nextElementSibling;
+            answerSection.classList.toggle('show');
+            btn.textContent = answerSection.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+        }
+    </script>
+</body>
+</html>
